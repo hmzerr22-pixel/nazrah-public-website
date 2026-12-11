@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=20261011-clean-hero" />
-    <script src="./app.js?v=20261011-hero-navigation-3" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261211-demo-mailto" />
+    <script src="./app.js?v=20261211-demo-mailto" defer></script>
     <script src="https://app.nazrah.website/api/public/analytics/tracker?v=20261107" data-site="nazrah-public" data-scope="public" data-audience="anonymous" referrerpolicy="no-referrer" defer></script>
     <script type="module" src="./hero-ripple.js?v=20261011-full-hero-ripples"></script>
   </head>
@@ -379,17 +379,19 @@
       <form method="dialog" class="dialog-shell" id="demo-form">
         <div class="dialog-header">
           <div><p class="eyebrow" data-en="[ PRIVATE DEMO REQUEST ]" data-ar="[ طلب تجربة خاصة ]">[ PRIVATE DEMO REQUEST ]</p><h2 id="demo-dialog-title" data-en="Configure the first conversation." data-ar="جهّز المحادثة الأولى.">Configure the first conversation.</h2></div>
-          <button class="dialog-close" value="cancel" aria-label="Close dialog" type="submit">×</button>
+          <button class="dialog-close" value="cancel" aria-label="Close dialog" type="submit" formnovalidate>×</button>
         </div>
-        <p data-en="This local prototype does not transmit data. Your request stays in this browser until a secure backend is connected." data-ar="هذا النموذج المحلي لا يرسل البيانات. يبقى طلبك في هذا المتصفح حتى ربطه بخادم آمن.">This local prototype does not transmit data. Your request stays in this browser until a secure backend is connected.</p>
+        <p data-en="Fill in your details, then select Open email. Your email app will open with a draft addressed to our team. Complete sending there." data-ar="أدخل بياناتك ثم اضغط إرسال بالبريد. سيفتح برنامج بريدك برسالة جاهزة إلى فريقنا. أكمل الإرسال من هناك.">Fill in your details, then select Open email. Your email app will open with a draft addressed to our team. Complete sending there.</p>
+        <p><a id="demo-email-link" href="mailto:nazrah.aichat@gmail.com">nazrah.aichat@gmail.com</a></p>
+        <p><a href="./privacy/" data-en="How we handle your information" data-ar="كيف نتعامل مع معلوماتك">How we handle your information</a></p>
         <div class="form-grid">
-          <label><span data-en="Company name" data-ar="اسم الشركة">Company name</span><input name="company" autocomplete="organization" required /></label>
-          <label><span data-en="Work email" data-ar="بريد العمل">Work email</span><input name="email" type="email" autocomplete="email" required /></label>
-          <label><span data-en="Primary business" data-ar="النشاط الأساسي">Primary business</span><select name="business"><option>Commodity importer</option><option>Trading company</option><option>Distributor / wholesaler</option><option>Procurement team</option></select></label>
-          <label><span data-en="Preferred plan" data-ar="الخطة المفضلة">Preferred plan</span><select name="plan"><option>Free demo</option><option>Configured workspace</option></select></label>
+          <label><span data-en="Company name" data-ar="اسم الشركة">Company name</span><input name="company" autocomplete="organization" maxlength="160" required /></label>
+          <label><span data-en="Work email" data-ar="بريد العمل">Work email</span><input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+          <label><span data-en="Primary business" data-ar="النشاط الأساسي">Primary business</span><select name="business"><option value="Commodity importer" data-en="Commodity importer" data-ar="مستورد سلع">Commodity importer</option><option value="Trading company" data-en="Trading company" data-ar="شركة تجارية">Trading company</option><option value="Distributor / wholesaler" data-en="Distributor / wholesaler" data-ar="موزع / تاجر جملة">Distributor / wholesaler</option><option value="Procurement team" data-en="Procurement team" data-ar="فريق مشتريات">Procurement team</option></select></label>
+          <label><span data-en="Preferred plan" data-ar="الخطة المفضلة">Preferred plan</span><select name="plan"><option value="Free demo" data-en="Free demo" data-ar="تجربة مجانية">Free demo</option><option value="Configured workspace" data-en="Configured workspace" data-ar="مساحة عمل مخصصة">Configured workspace</option></select></label>
         </div>
         <fieldset><legend data-en="Priority modules" data-ar="الوحدات ذات الأولوية">Priority modules</legend><div class="check-grid"><label><input type="checkbox" name="module" value="intelligence" checked /> <span data-en="Market intelligence" data-ar="معلومات السوق">Market intelligence</span></label><label><input type="checkbox" name="module" value="trade" checked /> <span data-en="Trade operations" data-ar="عمليات التجارة">Trade operations</span></label><label><input type="checkbox" name="module" value="documents" /> <span data-en="Documents and OCR" data-ar="المستندات والاستخراج">Documents and OCR</span></label><label><input type="checkbox" name="module" value="evidence" /> <span data-en="Sources and evidence" data-ar="المصادر والأدلة">Sources and evidence</span></label></div></fieldset>
-        <div class="dialog-actions"><button class="button button-secondary" value="cancel" type="submit" data-en="Cancel" data-ar="إلغاء">Cancel</button><button class="button button-primary" id="save-demo-request" value="default" type="submit" data-en="Save request draft" data-ar="حفظ مسودة الطلب">Save request draft</button></div>
+        <div class="dialog-actions"><button class="button button-secondary" value="cancel" type="submit" formnovalidate data-en="Cancel" data-ar="إلغاء">Cancel</button><button class="button button-secondary" id="demo-copy-request" type="button" hidden data-en="Copy request text" data-ar="نسخ نص الطلب">Copy request text</button><button class="button button-primary" id="save-demo-request" value="default" type="submit" data-en="Open email" data-ar="إرسال بالبريد">Open email</button></div>
         <p class="form-status" id="form-status" role="status"></p>
       </form>
     </dialog>
