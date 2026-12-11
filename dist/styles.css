@@ -23,6 +23,10 @@
   --shell: 1200px;
 }
 
+#demo-copy-request[hidden] { display: none; }
+#demo-form .dialog-actions { flex-wrap: wrap; }
+#demo-form label, #demo-form legend, #demo-form .check-grid, #demo-form .form-status { font-size: .875rem; }
+
 html.dark {
   color-scheme: dark;
   --bg: #0b1119;

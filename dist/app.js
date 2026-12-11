@@ -13,7 +13,9 @@
   const copy = {
     en: {
       illustrative: "Illustrative workspace",
-      stored: "Draft saved locally. No information was sent.",
+      emailPrepared: "Your email draft is ready. Complete sending in your email app. If it does not open, you can copy the request text.",
+      copied: "Request text copied. Paste it into an email to nazrah.aichat@gmail.com and send it.",
+      copyError: "Copying was not available. Use Open email to open your email app.",
       themeDark: "Switch to dark mode",
       themeLight: "Switch to light mode",
       openMenu: "Open menu",
@@ -21,7 +23,9 @@
     },
     ar: {
       illustrative: "مساحة عمل توضيحية",
-      stored: "حُفظت المسودة محليًا. لم تُرسل أي معلومات.",
+      emailPrepared: "رسالة البريد جاهزة. أكمل الإرسال من برنامج بريدك. إذا لم يفتح، يمكنك نسخ نص الطلب.",
+      copied: "تم نسخ نص الطلب. الصقه في رسالة إلى nazrah.aichat@gmail.com ثم أرسلها.",
+      copyError: "تعذر النسخ. استخدم زر إرسال بالبريد لفتح برنامج بريدك.",
       themeDark: "التبديل إلى الوضع الداكن",
       themeLight: "التبديل إلى الوضع الفاتح",
       openMenu: "فتح القائمة",
@@ -397,22 +401,43 @@
     });
   }
 
+  let demoEmailDraft = "";
   els.form.addEventListener("submit", event => {
     const submitter = event.submitter;
     if (!submitter || submitter.value === "cancel") return;
     event.preventDefault();
     if (!els.form.reportValidity()) return;
     const data = new FormData(els.form);
-    const draft = {
-      company: data.get("company"),
-      email: data.get("email"),
-      business: data.get("business"),
-      plan: data.get("plan"),
-      modules: data.getAll("module"),
-      savedAt: new Date().toISOString()
-    };
-    storage.set("nazrah-demo-request-draft", JSON.stringify(draft));
-    els.formStatus.textContent = copy[locale].stored;
+    const ar = locale === "ar";
+    const recipient = "nazrah.aichat@gmail.com";
+    const subject = ar ? "طلب تجربة NAZRAH" : "NAZRAH demo request";
+    const clean = value => String(value || "").replace(/[\r\n]/g, " ").trim();
+    const modules = Array.from(els.form.querySelectorAll('input[name="module"]:checked'))
+      .map(input => input.parentElement.textContent.trim()).join(", ");
+    const business = els.form.elements.namedItem("business").selectedOptions[0].textContent;
+    const plan = els.form.elements.namedItem("plan").selectedOptions[0].textContent;
+    const body = [
+      ar ? "أرغب في ترتيب تجربة لمنصة NAZRAH / نظرة." : "I would like to arrange a demo of NAZRAH.", "",
+      `${ar ? "اسم الشركة" : "Company"}: ${clean(data.get("company"))}`,
+      `${ar ? "بريد العمل" : "Work email"}: ${clean(data.get("email"))}`,
+      `${ar ? "النشاط الأساسي" : "Primary business"}: ${clean(business)}`,
+      `${ar ? "الخطة المفضلة" : "Preferred plan"}: ${clean(plan)}`,
+      `${ar ? "الوحدات المختارة" : "Selected modules"}: ${modules || (ar ? "غير محدد" : "Not specified")}`,
+      "", "https://nazrah.website/"
+    ].join("\r\n");
+    const mailLink = document.getElementById("demo-email-link");
+    mailLink.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    demoEmailDraft = `To: ${recipient}\r\nSubject: ${subject}\r\n\r\n${body}`;
+    document.getElementById("demo-copy-request").hidden = false;
+    els.formStatus.textContent = copy[locale].emailPrepared;
+    mailLink.click();
+  });
+
+  document.getElementById("demo-copy-request").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(demoEmailDraft);
+      els.formStatus.textContent = copy[locale].copied;
+    } catch { els.formStatus.textContent = copy[locale].copyError; }
   });
 
   function initializeSectionReveals() {
