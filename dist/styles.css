@@ -26,6 +26,11 @@
 #demo-copy-request[hidden] { display: none; }
 #demo-form .dialog-actions { flex-wrap: wrap; }
 #demo-form label, #demo-form legend, #demo-form .check-grid, #demo-form .form-status { font-size: .875rem; }
+.header-contact-row { display: flex; justify-content: flex-end; direction: ltr; padding-block: 8px 0; }
+.header-contact-row .button { min-height: 40px; padding: 8px 16px; font-size: .875rem; }
+.footer-contact { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding-block-start: 20px; border-block-start: 1px solid var(--line); }
+.footer-contact > span { color: var(--muted); font-size: .875rem; font-weight: 600; }
+.footer-contact > a { color: var(--blue); font-size: 1rem; overflow-wrap: anywhere; text-underline-offset: 4px; }
 
 html.dark {
   color-scheme: dark;
